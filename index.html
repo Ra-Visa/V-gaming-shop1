@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Gaming Shop | ហាងលក់ហ្គេម</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ================ RESET & BASE STYLES ================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ================ NOTIFICATION ================ */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* ================ HEADER ================ */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #3498db;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: #3498db;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        #cart-count {
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+
+        /* ================ BUTTONS ================ */
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-checkout {
+            background-color: #2ecc71;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        .btn-checkout:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-add-to-cart {
+            flex: 1;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: #2980b9;
+        }
+
+        /* ================ HERO SECTION ================ */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9));
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ================ GAMES SECTION ================ */
+        .games-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: #2c3e50;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .game-image {
+            height: 180px;
+            background-color: #34495e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .game-info {
+            padding: 1.5rem;
+        }
+
+        .game-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .game-category {
+            display: inline-block;
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-price {
+            font-size: 1.5rem;
+            color: #2ecc71;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .game-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* ================ CART SIDEBAR ================ */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+            display: none;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background-color: #ecf0f1;
+            border-radius: 4px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #7f8c8d;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 2rem;
+        }
+
+        /* ================ MODAL ================ */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* ================ FORM STYLES ================ */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .order-summary {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .order-summary h4 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .order-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 2px solid #ddd;
+            font-size: 1.2rem;
+        }
+
+        .btn-submit {
+            background-color: #2ecc71;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: #27ae60;
+        }
+
+        /* ================ SUCCESS MESSAGE ================ */
+        .success-message {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-message i {
+            font-size: 4rem;
+            color: #2ecc71;
+            margin-bottom: 1rem;
+        }
+
+        /* ================ TELEGRAM CHAT BUTTON ================ */
+        .telegram-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #0088cc;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .telegram-button:hover {
+            background-color: #0077b5;
+        }
+
+        .telegram-button i {
+            font-size: 1.5rem;
+        }
+
+        /* ================ ABOUT SECTION ================ */
+        .about-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ================ FOOTER ================ */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* ================ LOGIN PAGE ================ */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .login-header h2 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: #7f8c8d;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .btn-login:hover {
+            background-color: #2980b9;
+        }
+
+        .login-note {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #3498db;
+        }
+
+        .login-note p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* ================ ADMIN PANEL ================ */
+        .admin-panel {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .admin-panel.active {
+            display: flex;
+        }
+
+        .admin-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-logo i {
+            font-size: 2rem;
+            color: #3498db;
+        }
+
+        .admin-logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .btn-logout {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        .admin-nav {
+            background-color: #34495e;
+        }
+
+        .admin-nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .admin-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .admin-nav a:hover, .admin-nav a.active {
+            background-color: #3498db;
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 2rem 0;
+            background-color: #f5f5f5;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .btn-add {
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add:hover {
+            background-color: #27ae60;
+        }
+
+        .product-form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-save {
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-save:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-cancel {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-cancel:hover {
+            background-color: #c0392b;
+        }
+
+        .products-table, .orders-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .btn-action {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .btn-edit {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .product-image-cell img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-icon {
+            background-color: #3498db;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-info p {
+            color: #7f8c8d;
+        }
+
+        .admin-footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: auto;
+        }
+
+        /* ================ RESPONSIVE DESIGN ================ */
+        @media (max-width: 768px) {
+            header .container, .admin-header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul, .admin-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .admin-nav ul {
+                flex-direction: column;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================ LOGIN PAGE ================ -->
+    <div class="login-container" id="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-gamepad"></i>
+                <h2>V-Gaming Shop</h2>
+                <p>ចូលប្រព័ន្ធគ្រប់គ្រង</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> ឈ្មោះអ្នកប្រើប្រាស់</label>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> ពាក្យសម្ងាត់</label>
+                    <input type="password" id="password" placeholder="pass" required>
+                </div>
+                <button type="submit" class="btn btn-login">
+                    <i class="fas fa-sign-in-alt"></i> ចូលប្រព័ន្ធ
+                </button>
+                <div class="login-note">
+                    <p><strong> </strong></p>
+                    <p> <strong></strong></p>
+                    <p><strong></strong></p>
+                    <p><strong>ចំណាំ៖</strong> ចុច "ទៅកាន់ទំព័រដើម" ដើម្បីទៅកាន់ហាងលក់ហ្គេម</p>
+                </div>
+                <button type="button" class="btn" style="margin-top: 10px; background-color: #95a5a6;" id="go-to-shop">
+                    <i class="fas fa-store"></i> ទៅកាន់ទំព័រដើម
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================ MAIN SHOP PAGE ================ -->
+    <div id="main-shop" class="hidden">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>V-Gaming Shop</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" id="nav-home"><i class="fas fa-home"></i> ទំព័រដើម</a></li>
+                        <li><a href="#" id="nav-games"><i class="fas fa-gamepad"></i> ហ្គេមទាំងអស់</a></li>
+                        <li><a href="#" id="nav-about"><i class="fas fa-info-circle"></i> អំពីយើង</a></li>
+                        <li><a href="#" id="nav-admin"><i class="fas fa-user-cog"></i> គ្រប់គ្រង</a></li>
+                        <li class="cart-icon">
+                            <a href="#" id="cart-toggle">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span id="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero-section">
+            <div class="container">
+                <h2>ស្វាគមន៍មកកាន់ V-Gaming Shop</h2>
+                <p>ទីកន្លែងទិញហ្គេមដែលមានគុណភាពខ្ពស់បំផុតនៅកម្ពុជា</p>
+                <a href="#" class="btn" id="view-games-btn">ទិញឥឡូវនេះ</a>
+            </div>
+        </section>
+
+        <!-- Cart Sidebar -->
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> កន្ត្រកទំនិញ</h3>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">កន្ត្រកទំនិញរបស់អ្នកទទេ</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>សរុប៖</span>
+                    <span id="cart-total-price">$0.00</span>
+                </div>
+                <button class="btn btn-checkout" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+        <div class="cart-overlay" id="cart-overlay"></div>
+
+        <!-- Games Section -->
+        <section id="games-section" class="games-section">
+            <div class="container">
+                <h2 class="section-title">ហ្គេមពេញនិយម</h2>
+                <div class="games-grid" id="games-container">
+                    <!-- Games will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Modal -->
+        <div class="modal" id="checkout-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-cash-register"></i> ព័ត៌មានការបញ្ជាទិញ</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="customer-name"><i class="fas fa-user"></i> ឈ្មោះអតិថិជន</label>
+                            <input type="text" id="customer-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-phone"><i class="fas fa-phone"></i> លេខទូរស័ព្ទ</label>
+                            <input type="tel" id="customer-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-email"><i class="fas fa-envelope"></i> អ៊ីមែល</label>
+                            <input type="email" id="customer-email">
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-address"><i class="fas fa-map-marker-alt"></i> អាសយដ្ឋាន</label>
+                            <textarea id="customer-address" rows="3"></textarea>
+                        </div>
+                        <div class="order-summary">
+                            <h4><i class="fas fa-list"></i> សង្ខេបការបញ្ជាទិញ</h4>
+                            <div id="order-summary-items"></div>
+                            <div class="order-total">
+                                <strong>សរុប៖</strong>
+                                <strong id="order-total-price">$0.00</strong>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-paper-plane"></i> បញ្ជាទិញ
+                        </button>
+                    </form>
+                    <div id="checkout-success" class="hidden">
+                        <div class="success-message">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>ការបញ្ជាទិញជោគជ័យ!</h3>
+                            <p>សូមចុចលើប៊ូតុងខាងក្រោមដើម្បីផ្ញើការបញ្ជាទិញទៅកាន់ Telegram @visa_0191</p>
+                            <p>យើងនឹងទាក់ទងទៅអ្នកឆាប់ៗនេះ។</p>
+                            <button class="telegram-button" id="telegram-chat-btn">
+                                <i class="fab fa-telegram"></i>
+                                ចាប់ផ្ដើម Chat នៅលើ Telegram
+                            </button>
+                            <button class="btn" id="continue-shopping" style="margin-top: 15px;">
+                                បន្តទិញទំនិញ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <section id="about-section" class="about-section hidden">
+            <div class="container">
+                <h2 class="section-title">អំពី V-Gaming Shop</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>V-Gaming Shop គឺជាហាងលក់ហ្គេមអនឡាញដែលផ្តល់នូវហ្គេមដែលមានគុណភាពខ្ពស់បំផុតក្នុងតម្លៃសមរម្យ។</p>
+                        <p>យើងមានហ្គេមច្រើនប្រភេទដូចជា៖ Action, Adventure, RPG, Strategy និងផ្សេងៗទៀត។</p>
+                    </div>
+                    <div class="contact-info">
+                        <h3><i class="fas fa-headset"></i> ទំនាក់ទំនង</h3>
+                        <p><i class="fas fa-phone"></i> ទូរស័ព្ទ៖ 012 345 678</p>
+                        <p><i class="fas fa-envelope"></i> អ៊ីមែល៖ info@vgaming.com</p>
+                        <p><i class="fab fa-telegram"></i> Telegram៖ @visa_0191</p>
+                        <p><strong>ចំណាំ៖</strong> សម្រាប់ការបញ្ជាទិញ សូមចាប់ផ្ដើម chat នៅលើ Telegram</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 V-Gaming Shop. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+                <p>វេបសាយនេះបង្កើតឡើងសម្រាប់បង្ហាញពីសមត្ថភាពការងារ។</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================ ADMIN PANEL ================ -->
+    <div class="admin-panel" id="admin-panel">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="container">
+                <div class="admin-logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>ផ្នែកគ្រប់គ្រង V-Gaming Shop</h1>
+                </div>
+                <div class="admin-controls">
+                    <button id="logout-btn" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> ចាកចេញ
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Navigation -->
+        <nav class="admin-nav">
+            <div class="container">
+                <ul>
+                    <li><a href="#" class="active" data-section="products"><i class="fas fa-box"></i> គ្រប់គ្រងទំនិញ</a></li>
+                    <li><a href="#" data-section="orders"><i class="fas fa-clipboard-list"></i> ការបញ្ជាទិញ</a></li>
+                    <li><a href="#" data-section="stats"><i class="fas fa-chart-bar"></i> ស្ថិតិ</a></li>
+                    <li><a href="#" id="back-to-shop"><i class="fas fa-store"></i> ទៅកាន់ហាង</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Admin Main Content -->
+        <main class="admin-main">
+            <div class="container">
+                <!-- Products Management Section -->
+                <section id="products-section" class="admin-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-box"></i> គ្រប់គ្រងទំនិញ</h2>
+                        <button class="btn btn-add" id="add-product-btn">
+                            <i class="fas fa-plus"></i> បន្ថែមទំនិញថ្មី
+                        </button>
+                    </div>
+                    
+                    <!-- Add/Edit Product Form -->
+                    <div class="product-form-container hidden" id="product-form-container">
+                        <form id="product-form">
+                            <input type="hidden" id="product-id">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-name"><i class="fas fa-tag"></i> ឈ្មោះហ្គេម</label>
+                                    <input type="text" id="product-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-price"><i class="fas fa-dollar-sign"></i> តម្លៃ ($)</label>
+                                    <input type="number" id="product-price" min="0" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-category"><i class="fas fa-list"></i> ប្រភេទ</label>
+                                    <select id="product-category" required>
+                                        <option value="Action">Action</option>
+                                        <option value="Adventure">Adventure</option>
+                                        <option value="RPG">RPG</option>
+                                        <option value="Strategy">Strategy</option>
+                                        <option value="Sports">Sports</option>
+                                        <option value="Simulation">Simulation</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-image"><i class="fas fa-image"></i> URL រូបភាព</label>
+                                    <input type="text" id="product-image" placeholder="https://example.com/image.jpg">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-description"><i class="fas fa-file-alt"></i> ព័ត៌មានលម្អិត</label>
+                                <textarea id="product-description" rows="4"></textarea>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit" class="btn btn-save">
+                                    <i class="fas fa-save"></i> រក្សាទុក
+                                </button>
+                                <button type="button" class="btn btn-cancel" id="cancel-form">
+                                    <i class="fas fa-times"></i> បោះបង់
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="products-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ល.រ</th>
+                                    <th>រូបភាព</th>
+                                    <th>ឈ្មោះហ្គេម</th>
+                                    <th>ប្រភេទ</th>
+                                    <th>តម្លៃ ($)</th>
+                                    <th>សកម្មភាព</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <!-- Products will be loaded by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders-section" class="admin-section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-clipboard-list"></i> ការបញ្ជាទិញ</h2>
+                    </div>
+                    <div class="orders-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ល.រ</th>
+                                    <th>ឈ្មោះអតិថិជន</th>
+                                    <th>ទូរស័ព្ទ</th>
+                                    <th>ទំនិញ</th>
+                                    <th>សរុប ($)</th>
+                                    <th>ថ្ងៃខែ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <!-- Orders will be loaded by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Stats Section -->
+                <section id="stats-section" class="admin-section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-bar"></i> ស្ថិតិ</h2>
+                    </div>
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-products">0</h3>
+                                <p>ចំនួនទំនិញ</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-orders">0</h3>
+                                <p>ការបញ្ជាទិញ</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-revenue">$0</h3>
+                                <p>ចំណូលសរុប</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="admin-footer">
+            <div class="container">
+                <p>ផ្នែកគ្រប់គ្រង V-Gaming Shop &copy; 2023</p>
+                <p>ទំនាក់ទំនង Telegram៖ @visa_0191</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ================ GLOBAL VARIABLES ================
+        let games = JSON.parse(localStorage.getItem('vgaming_products')) || [
+            {
+                id: 1,
+                name: 'Cyberpunk 2077',
+                price: 49.99,
+                category: 'RPG',
+                image: '',
+                description: 'An open-world, action-adventure RPG set in the megalopolis of Night City.'
+            },
+            {
+                id: 2,
+                name: 'FIFA 23',
+                price: 59.99,
+                category: 'Sports',
+                image: '',
+                description: 'The latest installment in the popular football simulation series.'
+            },
+            {
+                id: 3,
+                name: 'Call of Duty: Modern Warfare II',
+                price: 69.99,
+                category: 'Action',
+                image: '',
+                description: 'A first-person shooter game with an immersive campaign and multiplayer.'
+            },
+            {
+                id: 4,
+                name: 'The Witcher 3: Wild Hunt',
+                price: 39.99,
+                category: 'RPG',
+                image: '',
+                description: 'A story-driven open world RPG set in a dark fantasy universe.'
+            },
+            {
+                id: 5,
+                name: 'Minecraft',
+                price: 29.99,
+                category: 'Adventure',
+                image: '',
+                description: 'A sandbox game that lets players build and explore virtual worlds.'
+            },
+            {
+                id: 6,
+                name: 'Civilization VI',
+                price: 44.99,
+                category: 'Strategy',
+                image: '',
+                description: 'Build an empire to stand the test of time in this turn-based strategy game.'
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('vgaming_cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('vgaming_orders')) || [];
+        let currentOrderDetails = '';
+
+        // ================ INITIALIZATION ================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start with shop view by default
+            showShop();
+            
+            // Setup all event listeners
+            setupEventListeners();
+            
+            // Load initial data
+            loadGames();
+            updateCartCount();
+        });
+
+        // ================ VIEW MANAGEMENT ================
+        function showLogin() {
+            document.getElementById('login-container').classList.remove('hidden');
+            document.getElementById('main-shop').classList.add('hidden');
+            document.getElementById('admin-panel').classList.remove('active');
+        }
+
+        function showShop() {
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('main-shop').classList.remove('hidden');
+            document.getElementById('admin-panel').classList.remove('active');
+            
+            // Reset to home section
+            showSection('hero');
+            loadGames();
+            updateCartCount();
+        }
+
+        function showAdminPanel() {
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('main-shop').classList.add('hidden');
+            document.getElementById('admin-panel').classList.add('active');
+            
+            localStorage.setItem('vgaming_admin_loggedin', 'true');
+            loadAdminData();
+        }
+
+        // ================ EVENT LISTENERS SETUP ================
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username === 'Shop123' && password === 'Shop067') {
+                    showAdminPanel();
+                    showNotification('ចូលប្រព័ន្ធជោគជ័យ!');
+                } else {
+                    showNotification('ឈ្មោះអ្នកប្រើប្រាស់ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ');
+                }
+            });
+
+            // Go to shop button
+            document.getElementById('go-to-shop').addEventListener('click', showShop);
+
+            // Navigation in shop
+            document.getElementById('nav-home').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSection('hero');
+            });
+            
+            document.getElementById('nav-games').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSection('games');
+            });
+            
+            document.getElementById('nav-about').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSection('about');
+            });
+            
+            document.getElementById('nav-admin').addEventListener('click', function(e) {
+                e.preventDefault();
+                showLogin();
+            });
+            
+            document.getElementById('view-games-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSection('games');
+            });
+
+            // Back to shop from admin
+            document.getElementById('back-to-shop').addEventListener('click', function(e) {
+                e.preventDefault();
+                showShop();
+            });
+
+            // Cart functionality
+            document.getElementById('cart-toggle').addEventListener('click', function(e) {
+                e.preventDefault();
+                openCart();
+            });
+            
+            document.getElementById('close-cart').addEventListener('click', closeCart);
+            document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+            // Checkout
+            document.getElementById('checkout-btn').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    showNotification('សូមបន្ថែមទំនិញទៅកន្ត្រកមុនពេល Checkout');
+                    return;
+                }
+                openCheckoutModal();
+            });
+
+            // Checkout modal
+            document.querySelector('.close-modal').addEventListener('click', closeCheckoutModal);
+            
+            document.getElementById('continue-shopping').addEventListener('click', function() {
+                closeCheckoutModal();
+                closeCart();
+            });
+
+            // Checkout form
+            document.getElementById('checkout-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                processOrder();
+            });
+
+            // Telegram chat button
+            document.getElementById('telegram-chat-btn').addEventListener('click', function(e) {
+                if (currentOrderDetails) {
+                    const encodedMessage = encodeURIComponent(currentOrderDetails);
+                    const telegramUrl = `https://t.me/visa_0191?text=${encodedMessage}`;
+                    
+                    // Open Telegram in new tab
+                    window.open(telegramUrl, '_blank');
+                    
+                    showNotification('បានបើក Telegram ដើម្បីផ្ញើការបញ្ជាទិញ!');
+                }
+            });
+
+            // Admin navigation
+            document.querySelectorAll('.admin-nav a[data-section]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    
+                    // Update active nav
+                    document.querySelectorAll('.admin-nav a').forEach(a => {
+                        a.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show section
+                    document.querySelectorAll('.admin-section').forEach(sec => {
+                        sec.classList.add('hidden');
+                    });
+                    document.getElementById(`${section}-section`).classList.remove('hidden');
+                });
+            });
+
+            // Admin logout
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                localStorage.removeItem('vgaming_admin_loggedin');
+                showLogin();
+                showNotification('អ្នកបានចាកចេញពីប្រព័ន្ធ');
+            });
+
+            // Admin product management
+            document.getElementById('add-product-btn').addEventListener('click', function() {
+                document.getElementById('product-form-container').classList.remove('hidden');
+                document.getElementById('product-form').reset();
+                document.getElementById('product-id').value = '';
+            });
+
+            document.getElementById('cancel-form').addEventListener('click', function() {
+                document.getElementById('product-form-container').classList.add('hidden');
+            });
+
+            document.getElementById('product-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProduct();
+            });
+        }
+
+        // ================ SHOP FUNCTIONS ================
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('hero-section').classList.add('hidden');
+            document.getElementById('games-section').classList.add('hidden');
+            document.getElementById('about-section').classList.add('hidden');
+            
+            // Remove active from all nav
+            document.querySelectorAll('#main-shop nav a').forEach(a => {
+                a.classList.remove('active');
+            });
+            
+            // Show selected section and update nav
+            if (section === 'hero') {
+                document.getElementById('hero-section').classList.remove('hidden');
+                document.getElementById('nav-home').classList.add('active');
+            } else if (section === 'games') {
+                document.getElementById('games-section').classList.remove('hidden');
+                document.getElementById('nav-games').classList.add('active');
+                loadGames();
+            } else if (section === 'about') {
+                document.getElementById('about-section').classList.remove('hidden');
+                document.getElementById('nav-about').classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function loadGames() {
+            const gamesContainer = document.getElementById('games-container');
+            if (!gamesContainer) return;
+            
+            gamesContainer.innerHTML = '';
+            
+            if (games.length === 0) {
+                gamesContainer.innerHTML = '<p style="text-align:center; grid-column:1/-1;">មិនទាន់មានហ្គេមទេ។</p>';
+                return;
+            }
+            
+            games.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                gameCard.innerHTML = `
+                    <div class="game-image">
+                        ${game.image ? 
+                            `<img src="${game.image}" alt="${game.name}" style="width:100%; height:100%; object-fit:cover;">` : 
+                            `<i class="fas fa-gamepad"></i>`
+                        }
+                    </div>
+                    <div class="game-info">
+                        <h3>${game.name}</h3>
+                        <span class="game-category">${game.category}</span>
+                        <div class="game-price">$${game.price.toFixed(2)}</div>
+                        <p>${game.description || 'គ្មានព័ត៌មានលម្អិត'}</p>
+                        <div class="game-actions">
+                            <button class="btn-add-to-cart" data-id="${game.id}">
+                                <i class="fas fa-cart-plus"></i> បន្ថែមទៅកន្ត្រក
+                            </button>
+                        </div>
+                    </div>
+                `;
+                gamesContainer.appendChild(gameCard);
+            });
+            
+            // Add event listeners to Add to Cart buttons
+            document.querySelectorAll('.btn-add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = parseInt(this.getAttribute('data-id'));
+                    addToCart(gameId);
+                });
+            });
+        }
+
+        // ================ CART FUNCTIONS ================
+        function addToCart(gameId) {
+            const game = games.find(g => g.id === gameId);
+            if (!game) return;
+            
+            const cartItem = cart.find(item => item.id === gameId);
+            
+            if (cartItem) {
+                cartItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: game.id,
+                    name: game.name,
+                    price: game.price,
+                    quantity: 1,
+                    image: game.image
+                });
+            }
+            
+            updateCart();
+            showNotification(`"${game.name}" ត្រូវបានបន្ថែមទៅកន្ត្រកទំនិញ`);
+        }
+
+        function updateCart() {
+            localStorage.setItem('vgaming_cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            updateCheckoutSummary();
+        }
+
+        function updateCartCount() {
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCount.textContent = totalItems;
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            if (!cartItemsContainer) return;
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart">កន្ត្រកទំនិញរបស់អ្នកទទេ</p>';
+            } else {
+                cartItemsContainer.innerHTML = '';
+                
+                cart.forEach((item, index) => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-image">
+                            ${item.image ? 
+                                `<img src="${item.image}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover; border-radius:4px;">` : 
+                                `<i class="fas fa-gamepad"></i>`
+                            }
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn decrease" data-index="${index}">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn increase" data-index="${index}">+</button>
+                                <button class="remove-item" data-index="${index}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(cartItem);
+                });
+                
+                // Add event listeners for cart item controls
+                document.querySelectorAll('.decrease').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        decreaseQuantity(index);
+                    });
+                });
+                
+                document.querySelectorAll('.increase').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        increaseQuantity(index);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        removeFromCart(index);
+                    });
+                });
+            }
+            
+            // Update cart total
+            const cartTotal = document.getElementById('cart-total-price');
+            if (cartTotal) {
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+            }
+        }
+
+        function decreaseQuantity(index) {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        function increaseQuantity(index) {
+            cart[index].quantity += 1;
+            updateCart();
+        }
+
+        function removeFromCart(index) {
+            const itemName = cart[index].name;
+            cart.splice(index, 1);
+            updateCart();
+            showNotification(`"${itemName}" ត្រូវបានលុបចេញពីកន្ត្រកទំនិញ`);
+        }
+
+        function openCart() {
+            document.getElementById('cart-sidebar').classList.add('active');
+            document.getElementById('cart-overlay').classList.add('active');
+            updateCartDisplay();
+        }
+
+        function closeCart() {
+            document.getElementById('cart-sidebar').classList.remove('active');
+            document.getElementById('cart-overlay').classList.remove('active');
+        }
+
+        // ================ CHECKOUT FUNCTIONS ================
+        function openCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('active');
+            closeCart();
+            updateCheckoutSummary();
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('active');
+            document.getElementById('checkout-form').classList.remove('hidden');
+            document.getElementById('checkout-success').classList.add('hidden');
+        }
+
+        function updateCheckoutSummary() {
+            const orderSummary = document.getElementById('order-summary-items');
+            const orderTotal = document.getElementById('order-total-price');
+            
+            if (!orderSummary || !orderTotal) return;
+            
+            if (cart.length === 0) {
+                orderSummary.innerHTML = '<p>គ្មានទំនិញក្នុងកន្ត្រកទំនិញ</p>';
+                orderTotal.textContent = '$0.00';
+                return;
+            }
+            
+            let summaryHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                summaryHTML += `
+                    <div class="order-summary-item">
+                        <span>${item.name} x ${item.quantity}</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+            
+            orderSummary.innerHTML = summaryHTML;
+            orderTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function processOrder() {
+            const customerName = document.getElementById('customer-name').value;
+            const customerPhone = document.getElementById('customer-phone').value;
+            const customerEmail = document.getElementById('customer-email').value || 'N/A';
+            const customerAddress = document.getElementById('customer-address').value || 'N/A';
+            
+            if (!customerName || !customerPhone) {
+                showNotification('សូមបំពេញឈ្មោះ និងលេខទូរស័ព្ទអ្នកទិញ');
+                return;
+            }
+            
+            // Prepare order details for Telegram
+            currentOrderDetails = `🛒 ការបញ្ជាទិញថ្មីពី V-Gaming Shop\n\n`;
+            currentOrderDetails += `👤 អតិថិជន: ${customerName}\n`;
+            currentOrderDetails += `📞 ទូរស័ព្ទ: ${customerPhone}\n`;
+            currentOrderDetails += `📧 អ៊ីមែល: ${customerEmail}\n`;
+            currentOrderDetails += `📍 អាសយដ្ឋាន: ${customerAddress}\n\n`;
+            currentOrderDetails += `📦 ទំនិញ:\n`;
+            
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                currentOrderDetails += `${index + 1}. ${item.name} x ${item.quantity} = $${itemTotal.toFixed(2)}\n`;
+            });
+            
+            currentOrderDetails += `\n💰 សរុប: $${total.toFixed(2)}`;
+            currentOrderDetails += `\n\n⏰ ពេលវេលា: ${new Date().toLocaleString('km-KH')}`;
+            currentOrderDetails += `\n\n💬 សូមផ្ញើការបញ្ជាទិញនេះ និងបញ្ជាក់អំពីការទូទាត់ប្រាក់។`;
+            
+            // Save order locally
+            const order = {
+                id: Date.now(),
+                customerName,
+                customerPhone,
+                customerEmail,
+                customerAddress,
+                items: [...cart],
+                total,
+                date: new Date().toISOString()
+            };
+            
+            orders.push(order);
+            localStorage.setItem('vgaming_orders', JSON.stringify(orders));
+            
+            // Clear cart
+            cart = [];
+            updateCart();
+            
+            // Show success message with Telegram button
+            document.getElementById('checkout-form').classList.add('hidden');
+            document.getElementById('checkout-success').classList.remove('hidden');
+            
+            // Clear form
+            document.getElementById('checkout-form').reset();
+            
+            showNotification('ការបញ្ជាទិញត្រូវបានរក្សាទុក! សូមចុចលើប៊ូតុង Telegram។');
+        }
+
+        // ================ ADMIN FUNCTIONS ================
+        function loadAdminData() {
+            displayProductsTable();
+            displayOrdersTable();
+            updateStats();
+        }
+
+        function displayProductsTable() {
+            const tableBody = document.getElementById('products-table-body');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = '';
+            
+            games.forEach((game, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td class="product-image-cell">
+                        ${game.image ? 
+                            `<img src="${game.image}" alt="${game.name}" style="width:50px; height:50px; object-fit:cover;">` : 
+                            `<i class="fas fa-gamepad"></i>`
+                        }
+                    </td>
+                    <td>${game.name}</td>
+                    <td><span class="game-category">${game.category}</span></td>
+                    <td>$${game.price.toFixed(2)}</td>
+                    <td>
+                        <button class="btn-action btn-edit" data-id="${game.id}">
+                            <i class="fas fa-edit"></i>កែសម្រួល
+                        </button>
+                        <button class="btn-action btn-delete" data-id="${game.id}">
+                            <i class="fas fa-trash"></i>លុប
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.btn-edit').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = parseInt(this.getAttribute('data-id'));
+                    editProduct(gameId);
+                });
+            });
+            
+            document.querySelectorAll('.btn-delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = parseInt(this.getAttribute('data-id'));
+                    deleteProduct(gameId);
+                });
+            });
+        }
+
+        function editProduct(gameId) {
+            const game = games.find(g => g.id === gameId);
+            if (!game) return;
+            
+            document.getElementById('product-form-container').classList.remove('hidden');
+            document.getElementById('product-id').value = game.id;
+            document.getElementById('product-name').value = game.name;
+            document.getElementById('product-price').value = game.price;
+            document.getElementById('product-category').value = game.category;
+            document.getElementById('product-image').value = game.image || '';
+            document.getElementById('product-description').value = game.description || '';
+        }
+
+        function saveProduct() {
+            const idInput = document.getElementById('product-id');
+            const name = document.getElementById('product-name').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+            const category = document.getElementById('product-category').value;
+            const image = document.getElementById('product-image').value;
+            const description = document.getElementById('product-description').value;
+            
+            if (!name || isNaN(price) || !category) {
+                showNotification('សូមបំពេញព័ត៌មានចាំបាច់');
+                return;
+            }
+            
+            if (idInput.value) {
+                // Update existing product
+                const gameId = parseInt(idInput.value);
+                const gameIndex = games.findIndex(g => g.id === gameId);
+                
+                if (gameIndex !== -1) {
+                    games[gameIndex] = {
+                        ...games[gameIndex],
+                        name,
+                        price,
+                        category,
+                        image,
+                        description
+                    };
+                }
+            } else {
+                // Create new product
+                const newId = games.length > 0 ? Math.max(...games.map(g => g.id)) + 1 : 1;
+                games.push({
+                    id: newId,
+                    name,
+                    price,
+                    category,
+                    image,
+                    description
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('vgaming_products', JSON.stringify(games));
+            
+            // Update displays
+            displayProductsTable();
+            loadGames();
+            
+            // Reset form
+            document.getElementById('product-form').reset();
+            document.getElementById('product-form-container').classList.add('hidden');
+            idInput.value = '';
+            
+            showNotification('ទំនិញត្រូវបានរក្សាទុកជោគជ័យ!');
+            updateStats();
+        }
+
+        function deleteProduct(gameId) {
+            if (confirm('តើអ្នកពិតជាចង់លុបទំនិញនេះមែនទេ?')) {
+                const gameIndex = games.findIndex(g => g.id === gameId);
+                if (gameIndex !== -1) {
+                    const gameName = games[gameIndex].name;
+                    games.splice(gameIndex, 1);
+                    
+                    // Save to localStorage
+                    localStorage.setItem('vgaming_products', JSON.stringify(games));
+                    
+                    // Update displays
+                    displayProductsTable();
+                    loadGames();
+                    
+                    showNotification(`"${gameName}" ត្រូវបានលុបចេញពីប្រព័ន្ធ`);
+                    updateStats();
+                }
+            }
+        }
+
+        function displayOrdersTable() {
+            const tableBody = document.getElementById('orders-table-body');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = '';
+            
+            if (orders.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:2rem;">
+                            មិនទាន់មានការបញ្ជាទិញទេ
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort orders by date (newest first)
+            const sortedOrders = [...orders].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedOrders.forEach((order, index) => {
+                const row = document.createElement('tr');
+                const date = new Date(order.date).toLocaleDateString('km-KH');
+                
+                // Get first 2 items for display
+                const itemsSummary = order.items.slice(0, 2).map(item => 
+                    `${item.name} x${item.quantity}`
+                ).join(', ');
+                
+                const moreItems = order.items.length > 2 ? ` + ${order.items.length - 2} ទំនិញទៀត` : '';
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${order.customerName}</td>
+                    <td>${order.customerPhone}</td>
+                    <td>${itemsSummary}${moreItems}</td>
+                    <td>$${order.total.toFixed(2)}</td>
+                    <td>${date}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function updateStats() {
+            const totalProducts = document.getElementById('total-products');
+            const totalOrders = document.getElementById('total-orders');
+            const totalRevenue = document.getElementById('total-revenue');
+            
+            if (totalProducts) {
+                totalProducts.textContent = games.length;
+            }
+            
+            if (totalOrders) {
+                totalOrders.textContent = orders.length;
+            }
+            
+            if (totalRevenue) {
+                const revenue = orders.reduce((sum, order) => sum + order.total, 0);
+                totalRevenue.textContent = `$${revenue.toFixed(2)}`;
+            }
+        }
+
+        // ================ UTILITY FUNCTIONS ================
+        function showNotification(message) {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-info-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
